@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*.local
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+
+# Figma design references — source material, kept locally only
+design-reference/
