@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import { footerNav, legalNav } from "@/data/navigation";
 import { site } from "@/data/site";
 
 const socialIcons = {
   LinkedIn: Linkedin,
   Instagram: Instagram,
-  Facebook: Facebook,
-  YouTube: Youtube,
 } as const;
 
 export function Footer() {
@@ -28,14 +26,6 @@ export function Footer() {
             </Link>
 
             <div className="flex flex-col gap-6 text-sm">
-              <div>
-                <p className="font-medium text-offwhite">Address</p>
-                <address className="mt-1 not-italic text-slate">
-                  {site.address.street}, {site.address.postalCode} {site.address.city},{" "}
-                  {site.address.country}
-                </address>
-              </div>
-
               <div>
                 <p className="font-medium text-offwhite">Contact</p>
                 <div className="mt-1 flex flex-col gap-1">

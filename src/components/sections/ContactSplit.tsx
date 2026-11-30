@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Mail, Phone } from "lucide-react";
 import { CetClock } from "@/components/ui/CetClock";
 import { InquiryForm } from "@/components/ui/InquiryForm";
 import { MotionReveal } from "@/components/ui/MotionReveal";
@@ -50,16 +50,6 @@ export function ContactSplit() {
                   </a>
                 </li>
               ))}
-
-              <li className="flex items-center gap-3 rounded-[var(--radius-card)] border border-[var(--hairline)] px-4 py-3.5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hairline)] bg-white/[0.03] text-slate">
-                  <MapPin className="size-4" aria-hidden />
-                </span>
-                <address className="not-italic text-sm text-slate">
-                  {site.address.street}, {site.address.postalCode} {site.address.city},{" "}
-                  {site.address.country}
-                </address>
-              </li>
             </ul>
           </MotionReveal>
 

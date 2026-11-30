@@ -1,13 +1,5 @@
 import { site } from "@/data/site";
 
-const postalAddress = {
-  "@type": "PostalAddress",
-  streetAddress: site.address.street,
-  postalCode: site.address.postalCode,
-  addressLocality: site.address.city,
-  addressCountry: site.address.countryCode,
-} as const;
-
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
@@ -20,7 +12,6 @@ export function organizationSchema() {
     description: site.description,
     email: site.email,
     telephone: site.phone,
-    address: postalAddress,
     sameAs: site.social.map((channel) => channel.href),
   };
 }
@@ -37,7 +28,6 @@ export function professionalServiceSchema() {
     email: site.email,
     telephone: site.phone,
     priceRange: "€€€",
-    address: postalAddress,
     parentOrganization: { "@id": `${site.url}/#organization` },
     areaServed: site.markets.map((market) => ({ "@type": "Country", name: market })),
     serviceType: [

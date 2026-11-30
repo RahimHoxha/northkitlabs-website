@@ -6,14 +6,7 @@ export const site = {
   description:
     "NorthKit Labs is a senior-only software studio in Europe. We build custom web platforms, business software and practical automation, and hand over source code you own outright.",
   email: "hello@northkitlabs.com",
-  phone: "+41 44 123 45 67",
-  address: {
-    street: "Bahnhofstrasse 12",
-    postalCode: "8001",
-    city: "Zurich",
-    country: "Switzerland",
-    countryCode: "CH",
-  },
+  phone: "+389 76 404 165",
   markets: [
     "Switzerland",
     "Germany",
@@ -30,9 +23,6 @@ export const site = {
   ],
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/northkitlabs" },
-    { label: "X", href: "https://x.com/northkitlabs" },
     { label: "Instagram", href: "https://www.instagram.com/northkitlabs" },
-    { label: "Facebook", href: "https://www.facebook.com/northkitlabs" },
-    { label: "YouTube", href: "https://www.youtube.com/@northkitlabs" },
   ],
 } as const;
