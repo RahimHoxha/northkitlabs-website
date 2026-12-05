@@ -42,7 +42,7 @@ export function Section({
       )}
     >
       <div className="shell">
-        <div className={cn("relative", framed && "grid-frame px-6 lg:px-10")}>
+        <div className={cn("relative", framed && "grid-frame px-4 sm:px-6 lg:px-10")}>
           {framed ? (
             <>
               <Crosshair tone={tone} className="-left-[5px] -top-[5px]" />

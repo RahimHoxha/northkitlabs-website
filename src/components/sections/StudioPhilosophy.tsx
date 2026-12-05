@@ -6,7 +6,7 @@ import { philosophy } from "@/data/about";
 export function StudioPhilosophy() {
   return (
     <Section id="philosophy" tone="dark" ariaLabel="Studio philosophy">
-      <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div className="grid gap-14 [&>*]:min-w-0 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div className="flex flex-col gap-10">
           <MotionReveal>
             <p className="eyebrow text-softgreen">Why we built it</p>

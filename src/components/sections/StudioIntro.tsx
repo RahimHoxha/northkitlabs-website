@@ -8,7 +8,7 @@ import { studioHighlights } from "@/data/studio";
 export function StudioIntro() {
   return (
     <Section id="studio" tone="dark" ariaLabel="About the studio">
-      <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
+      <div className="grid gap-14 [&>*]:min-w-0 lg:grid-cols-[1fr_1fr] lg:items-center">
         <div className="flex flex-col gap-6">
           <MotionReveal distance={12}>
             <p className="eyebrow text-softgreen">Studio</p>

@@ -9,16 +9,16 @@ import { cn } from "@/lib/cn";
 
 export function ProjectCard({ project }: { readonly project: Project }) {
   return (
-    <SpotlightCard className="group h-full rounded-[var(--radius-card)] border border-[var(--hairline)] bg-midnight-raised/60 transition-all duration-300 ease-[var(--ease-reveal)] hover:-translate-y-1 hover:border-softgreen/40 hover:shadow-[0_28px_70px_-46px_rgba(165,214,167,0.3)]">
+    <SpotlightCard className="group h-full rounded-[var(--radius-card)] border border-[var(--hairline)] bg-midnight-raised/60 transition-all duration-300 ease-[var(--ease-reveal)] hover:-translate-y-1 hover:border-softgreen/40 hover:shadow-[0_28px_70px_-46px_rgba(165,214,167,0.3)] active:scale-[0.995]">
       <Link
         href={`/work/${project.slug}`}
         className="flex h-full flex-col rounded-[var(--radius-card)]"
       >
-        <div className="p-4">
+        <div className="p-2.5 sm:p-4">
           <ProjectPreview kind={project.preview} autoplay={false} />
         </div>
 
-        <div className="flex flex-1 flex-col gap-4 px-6 pb-6">
+        <div className="flex flex-1 flex-col gap-4 px-4 pb-5 sm:px-6 sm:pb-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="border-softgreen/30 bg-softgreen/10 text-softgreen">
               {project.region}
@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { readonly project: Project }) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="font-display text-xl font-semibold text-offwhite">
+            <h3 className="font-display text-lg font-semibold text-offwhite sm:text-xl">
               {project.title}
             </h3>
             <span

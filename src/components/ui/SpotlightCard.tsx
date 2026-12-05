@@ -21,7 +21,7 @@ export function SpotlightCard({
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || event.pointerType !== "mouse") return;
     const bounds = element.getBoundingClientRect();
     element.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
     element.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);

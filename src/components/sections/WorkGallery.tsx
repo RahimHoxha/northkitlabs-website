@@ -35,6 +35,7 @@ export function WorkGallery() {
             <motion.li
               layout
               key={project.slug}
+              className="min-w-0"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}

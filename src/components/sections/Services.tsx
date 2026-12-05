@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { Section } from "@/components/ui/Section";
@@ -18,66 +18,70 @@ const previews = {
 
 export function Services() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const active = services[activeIndex] ?? services[0];
-  const Preview = active ? previews[active.preview] : null;
-
-  const select = (index: number) => {
-    setDirection(index >= activeIndex ? 1 : -1);
-    setActiveIndex(index);
-  };
 
   return (
     <Section id="services" tone="light" ariaLabel="Services">
-      <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div className="grid gap-12 [&>*]:min-w-0 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <MotionReveal distance={12}>
           <div className="rounded-[var(--radius-frame)] border border-[var(--hairline)] bg-midnight p-5 shadow-[0_40px_90px_-60px_rgba(17,19,24,0.7)] sm:p-7">
-            <AnimatePresence mode="wait" custom={direction} initial={false}>
-              <motion.div
-                key={active?.id}
-                custom={direction}
-                variants={{
-                  enter: (dir: number) => ({ opacity: 0, y: 12 * dir }),
-                  center: { opacity: 1, y: 0 },
-                  exit: (dir: number) => ({ opacity: 0, y: -10 * dir }),
-                }}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                style={{ willChange: "transform, opacity" }}
-              >
-                {Preview ? <Preview /> : null}
-              </motion.div>
-            </AnimatePresence>
+            <div className="grid">
+              {services.map((service, index) => {
+                const Preview = previews[service.preview];
+                const isActive = index === activeIndex;
 
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.ul
-                key={active?.id}
-                className="mt-5 flex flex-wrap gap-2"
-                initial="hidden"
-                animate="visible"
-                exit={{ opacity: 0, transition: { duration: 0.22 } }}
-                variants={{
-                  hidden: {},
-                  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } },
-                }}
-              >
-                {active?.capabilities.map((capability) => (
-                  <motion.li
-                    key={capability}
-                    variants={{
-                      hidden: { opacity: 0, y: 8 },
-                      visible: { opacity: 1, y: 0 },
+                return (
+                  <motion.div
+                    key={service.id}
+                    aria-hidden={!isActive}
+                    className="col-start-1 row-start-1"
+                    style={{ pointerEvents: isActive ? "auto" : "none" }}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      y: isActive ? 0 : index < activeIndex ? -10 : 12,
                     }}
-                    transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    className="rounded-full border border-[var(--hairline)] px-3 py-1 font-mono text-[11px] text-slate"
+                    initial={false}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    {capability}
-                  </motion.li>
-                ))}
-              </motion.ul>
-            </AnimatePresence>
+                    <Preview />
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 grid">
+              {services.map((service, index) => {
+                const isActive = index === activeIndex;
+
+                return (
+                  <motion.ul
+                    key={service.id}
+                    aria-hidden={!isActive}
+                    className="col-start-1 row-start-1 flex flex-wrap content-start gap-2"
+                    style={{ pointerEvents: isActive ? "auto" : "none" }}
+                    initial="hidden"
+                    animate={isActive ? "visible" : "hidden"}
+                    variants={{
+                      hidden: {},
+                      visible: { transition: { staggerChildren: 0.06, delayChildren: 0.12 } },
+                    }}
+                  >
+                    {service.capabilities.map((capability) => (
+                      <motion.li
+                        key={capability}
+                        variants={{
+                          hidden: { opacity: 0, y: 8 },
+                          visible: { opacity: 1, y: 0 },
+                        }}
+                        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                        className="rounded-full border border-[var(--hairline)] px-3 py-1 font-mono text-[11px] text-slate"
+                      >
+                        {capability}
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                );
+              })}
+            </div>
           </div>
         </MotionReveal>
 
@@ -94,9 +98,9 @@ export function Services() {
                 <MotionReveal as="li" key={service.id} delay={index * 0.07}>
                   <button
                     type="button"
-                    onMouseEnter={() => select(index)}
-                    onFocus={() => select(index)}
-                    onClick={() => select(index)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onFocus={() => setActiveIndex(index)}
+                    onClick={() => setActiveIndex(index)}
                     aria-pressed={isActive}
                     className="relative w-full py-5 pl-6 pr-2 text-left"
                   >

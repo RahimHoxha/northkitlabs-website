@@ -19,7 +19,7 @@ export function CtaBanner() {
           }}
         />
 
-        <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative grid items-center gap-12 [&>*]:min-w-0 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col gap-6">
             <MotionReveal distance={12}>
               <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-[var(--hairline)] px-3.5 py-1.5 text-xs text-offwhite/80">

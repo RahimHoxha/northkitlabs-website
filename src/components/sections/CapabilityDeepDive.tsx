@@ -21,7 +21,7 @@ export function CapabilityDeepDive({
 
   return (
     <Section id={capability.id} tone={tone} ariaLabel={capability.title}>
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
+      <div className="grid gap-12 [&>*]:min-w-0 lg:grid-cols-2 lg:items-start lg:gap-16">
         <div className={cn("flex flex-col gap-6", reversed && "lg:order-2")}>
           <MotionReveal distance={12}>
             <p className={cn("eyebrow", isDark ? "text-softgreen" : "text-slate-ink")}>

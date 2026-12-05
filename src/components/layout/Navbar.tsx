@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { moreNav, primaryNav } from "@/data/navigation";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 
 export function Navbar() {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -24,6 +25,10 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
 
   return (
     <header
@@ -110,6 +115,7 @@ export function Navbar() {
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
           aria-expanded={isMenuOpen}
+          aria-controls="mobile-nav"
           aria-label="Toggle navigation"
           className="flex size-10 items-center justify-center rounded-full border border-[var(--hairline)] text-offwhite transition-colors duration-300 hover:border-softgreen hover:text-softgreen lg:hidden"
         >
@@ -117,34 +123,56 @@ export function Navbar() {
         </button>
       </nav>
 
-      {isMenuOpen ? (
-        <div className="border-t border-[var(--hairline)] bg-midnight lg:hidden">
-          <ul className="shell flex flex-col gap-1 py-4">
-            {[...primaryNav, ...moreNav].map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={cn(
-                    "block rounded-lg px-3 py-2.5 text-sm transition-all duration-300 ease-[var(--ease-reveal)] hover:translate-x-1 hover:bg-white/[0.04] hover:text-softgreen",
-                    isActive(link.href)
-                      ? "bg-white/[0.04] text-softgreen"
-                      : "text-offwhite/80",
-                  )}
+      <AnimatePresence initial={false}>
+        {isMenuOpen ? (
+          <motion.div
+            key="mobile-nav"
+            id="mobile-nav"
+            className="overflow-hidden border-t border-[var(--hairline)] bg-midnight lg:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.32,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            <ul className="shell flex max-h-[calc(100dvh-5.5rem)] flex-col gap-1 overflow-y-auto py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {[...primaryNav, ...moreNav].map((link, index) => (
+                <motion.li
+                  key={link.href}
+                  initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.28,
+                    delay: reduceMotion ? 0 : 0.06 + index * 0.035,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                 >
-                  {link.label}
-                </Link>
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-11 items-center rounded-lg px-3 text-sm transition-all duration-300 ease-[var(--ease-reveal)] active:bg-white/[0.07] hover:translate-x-1 hover:bg-white/[0.04] hover:text-softgreen",
+                      isActive(link.href)
+                        ? "bg-white/[0.04] text-softgreen"
+                        : "text-offwhite/80",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </motion.li>
+              ))}
+              <li className="pt-2">
+                <Button href="/contact" magnetic={false} className="w-full py-3">
+                  Book a call
+                </Button>
               </li>
-            ))}
-            <li className="pt-2">
-              <Button href="/contact" className="w-full">
-                Book a call
-              </Button>
-            </li>
-          </ul>
-        </div>
-      ) : null}
+            </ul>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

@@ -66,7 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           }}
         />
 
-        <div className="shell relative grid gap-12 py-16 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:py-20">
+        <div className="shell relative grid gap-12 [&>*]:min-w-0 py-16 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:py-20">
           <div className="flex flex-col gap-6">
             <MotionReveal distance={12}>
               <Link

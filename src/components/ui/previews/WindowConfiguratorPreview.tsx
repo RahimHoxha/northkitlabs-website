@@ -59,7 +59,7 @@ export function WindowConfiguratorPreview({ autoplay = true }: PreviewProps) {
       <div className="grid gap-4 p-4 sm:p-5">
         <ol className="flex items-center gap-1.5">
           {steps.map((entry, index) => (
-            <li key={entry.label} className="flex flex-1 flex-col gap-1.5">
+            <li key={entry.label} className="flex min-w-0 flex-1 flex-col gap-1.5">
               <span className="relative h-0.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
                 <motion.span
                   className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-softgreen"
@@ -114,7 +114,7 @@ export function WindowConfiguratorPreview({ autoplay = true }: PreviewProps) {
         </div>
 
         <div className="rounded-xl border border-[var(--hairline)] bg-midnight-sunken/70 p-3.5">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <p className="font-mono text-[10px] uppercase tracking-widest text-slate">
               Einsatzgebiet · Kantone
             </p>
@@ -123,7 +123,7 @@ export function WindowConfiguratorPreview({ autoplay = true }: PreviewProps) {
             </span>
           </div>
 
-          <ul className="mt-3 grid grid-cols-6 gap-1.5">
+          <ul className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
             {cantons.map((canton, index) => (
               <motion.li
                 key={canton.code}

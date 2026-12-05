@@ -19,7 +19,7 @@ export function SelectedWork() {
 
       <ul className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-2">
         {liveProjects.map((project, index) => (
-          <MotionReveal as="li" key={project.slug} delay={index * 0.08}>
+          <MotionReveal as="li" key={project.slug} delay={index * 0.08} className="min-w-0">
             <ProjectCard project={project} />
           </MotionReveal>
         ))}
@@ -28,7 +28,7 @@ export function SelectedWork() {
       <MotionReveal delay={0.1} className="mt-12 flex justify-center">
         <Link
           href="/work"
-          className="group inline-flex items-center gap-2 border-b border-[var(--hairline-strong)] pb-1 text-sm font-medium text-offwhite transition-colors duration-300 hover:border-softgreen hover:text-softgreen"
+          className="group inline-flex min-h-11 items-center gap-2 border-b border-[var(--hairline-strong)] pb-1 text-sm font-medium text-offwhite transition-colors duration-300 hover:border-softgreen hover:text-softgreen"
         >
           View all work ({projects.length})
           <ArrowRight

@@ -22,7 +22,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FREE_EMAIL_DOMAINS = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com"];
 
 const inputClass =
-  "w-full rounded-lg border border-[var(--hairline)] bg-white/[0.02] px-3.5 py-2.5 text-sm text-offwhite placeholder:text-slate/70 transition-colors duration-300 focus:border-softgreen focus:outline-none";
+  "w-full rounded-lg border border-[var(--hairline)] bg-white/[0.02] px-3.5 py-3 text-base text-offwhite placeholder:text-slate/70 transition-colors duration-300 focus:border-softgreen focus:outline-none sm:py-2.5 sm:text-sm";
 
 export function InquiryForm() {
   const [services, setServices] = useState<readonly ServiceOption[]>([]);
@@ -201,7 +201,7 @@ export function InquiryForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-softgreen px-5 py-3 text-sm font-medium text-midnight transition-all duration-300 hover:bg-white disabled:opacity-70"
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-softgreen px-5 py-3 text-sm font-medium text-midnight transition-all duration-300 hover:bg-white active:scale-[0.99] disabled:opacity-70"
       >
         <AnimatePresence mode="wait" initial={false}>
           {status === "submitting" ? (

@@ -68,12 +68,12 @@ export function Hero() {
           </EntranceItem>
 
           <EntranceItem delay={0.4}>
-            <dl className="mt-2 grid max-w-lg grid-cols-3 gap-6 border-t border-[var(--hairline)] pt-6">
+            <dl className="mt-2 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--hairline)] pt-6 sm:gap-6">
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
-                    <span className="block font-display text-2xl font-semibold text-softgreen">
+                    <span className="block font-display text-xl font-semibold text-softgreen sm:text-2xl">
                       {stat.value}
                     </span>
                     <span className="mt-1 block text-xs leading-tight text-slate">

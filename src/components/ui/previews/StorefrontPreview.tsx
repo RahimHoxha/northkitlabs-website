@@ -76,7 +76,7 @@ export function StorefrontPreview({ autoplay = true }: PreviewProps) {
           <SlidersHorizontal className="ml-auto size-3.5 shrink-0 text-slate" aria-hidden />
         </div>
 
-        <ul className="flex gap-1.5 overflow-hidden">
+        <ul className="flex flex-wrap gap-1.5">
           {categories.map((category, index) => (
             <li key={category} className="relative">
               <span

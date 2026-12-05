@@ -35,13 +35,13 @@ export function UiFrame({ children, label, tone = "dark", className, trailing }:
         </div>
         <p
           className={cn(
-            "truncate font-mono text-[11px] tracking-tight",
+            "min-w-0 truncate font-mono text-[11px] tracking-tight",
             isDark ? "text-slate" : "text-slate-ink",
           )}
         >
           {label}
         </p>
-        {trailing ? <div className="ml-auto">{trailing}</div> : null}
+        {trailing ? <div className="ml-auto shrink-0">{trailing}</div> : null}
       </div>
       {children}
     </div>

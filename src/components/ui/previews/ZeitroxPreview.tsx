@@ -65,7 +65,7 @@ export function ZeitroxPreview({ autoplay = true }: PreviewProps) {
           <ul className="mt-2.5 flex flex-col gap-2">
             {allocation.map((entry, index) => (
               <li key={entry.project} className="flex items-center gap-3">
-                <span className="w-28 shrink-0 truncate text-[11px] text-offwhite/75">
+                <span className="w-20 shrink-0 truncate text-[11px] text-offwhite/75 sm:w-28">
                   {entry.project}
                 </span>
                 <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">

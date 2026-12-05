@@ -24,7 +24,7 @@ export function Magnetic({ children, strength = 0.2, className }: MagneticProps)
 
   const onPointerMove = (event: React.PointerEvent<HTMLSpanElement>) => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || event.pointerType !== "mouse") return;
     const bounds = element.getBoundingClientRect();
     x.set((event.clientX - (bounds.left + bounds.width / 2)) * strength);
     y.set((event.clientY - (bounds.top + bounds.height / 2)) * strength);
@@ -40,6 +40,8 @@ export function Magnetic({ children, strength = 0.2, className }: MagneticProps)
       ref={ref}
       onPointerMove={onPointerMove}
       onPointerLeave={reset}
+      onPointerCancel={reset}
+      onPointerUp={reset}
       style={{ x: springX, y: springY }}
       className={className}
     >

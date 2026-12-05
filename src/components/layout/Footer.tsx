@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <footer data-tone="dark" className="border-t border-[var(--hairline)] bg-midnight">
       <div className="shell py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid gap-12 [&>*]:min-w-0 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col gap-8">
             <Link href="/" aria-label="NorthKit Labs home" className="w-fit">
               <Image
@@ -31,13 +31,13 @@ export function Footer() {
                 <div className="mt-1 flex flex-col gap-1">
                   <a
                     href={`tel:${site.phone.replace(/\s/g, "")}`}
-                    className="w-fit text-slate underline underline-offset-4 transition-colors duration-300 hover:text-softgreen"
+                    className="inline-flex w-fit min-h-9 items-center text-slate underline underline-offset-4 transition-colors duration-300 hover:text-softgreen"
                   >
                     {site.phone}
                   </a>
                   <a
                     href={`mailto:${site.email}`}
-                    className="w-fit text-slate underline underline-offset-4 transition-colors duration-300 hover:text-softgreen"
+                    className="inline-flex w-fit min-h-9 items-center text-slate underline underline-offset-4 transition-colors duration-300 hover:text-softgreen"
                   >
                     {site.email}
                   </a>
@@ -70,12 +70,12 @@ export function Footer() {
             {footerNav.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <p className="eyebrow text-slate">{group.title}</p>
-                <ul className="mt-4 flex flex-col gap-3">
+                <ul className="mt-2 flex flex-col gap-0.5">
                   {group.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm font-medium text-offwhite/85 transition-colors duration-300 hover:text-softgreen"
+                        className="inline-flex min-h-10 items-center text-sm font-medium text-offwhite/85 transition-colors duration-300 hover:text-softgreen"
                       >
                         {link.label}
                       </Link>
@@ -87,14 +87,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-[var(--hairline)] pt-6 text-sm text-slate sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-[var(--hairline)] pt-6 text-sm text-slate sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} NorthKit Labs. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-6">
+          <ul className="flex flex-wrap gap-x-6">
             {legalNav.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="underline underline-offset-4 transition-colors duration-300 hover:text-softgreen"
+                  className="inline-flex min-h-9 items-center underline underline-offset-4 transition-colors duration-300 hover:text-softgreen"
                 >
                   {link.label}
                 </Link>
