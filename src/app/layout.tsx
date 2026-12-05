@@ -5,7 +5,11 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { site } from "@/data/site";
-import { organizationSchema, professionalServiceSchema } from "@/lib/structured-data";
+import {
+  organizationSchema,
+  professionalServiceSchema,
+  websiteSchema,
+} from "@/lib/structured-data";
 import "./globals.css";
 
 const sora = Sora({
@@ -43,6 +47,16 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icon-180.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     url: site.url,
@@ -88,6 +102,7 @@ export default function RootLayout({ children }: { readonly children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <JsonLd schema={organizationSchema()} />
+        <JsonLd schema={websiteSchema()} />
         <JsonLd schema={professionalServiceSchema()} />
       </body>
     </html>
